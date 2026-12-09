@@ -36,8 +36,8 @@
     },
     "tags": {
       "visual": ["React", "Three.js", "WebGL", "GLSL", "P5.js", "Framer Motion"],
-      "dev": ["TypeScript", "Next.js", "Tailwind CSS", "Node.js", "REST APIs", "Web Components (Lit)"],
-      "ai": ["LLMs", "Groq API", "Vercel AI SDK", "Autonomous Agents (Tool Calling)", "RAG", "CLI Automation Tools", "Model Context Protocol (MCP)", "Local & open-source AI (Ollama)"],
+      "dev": ["JavaScript", "TypeScript", "Next.js", "Tailwind CSS", "Node.js", "REST APIs", "Web Components (Lit)"],
+      "ai": ["LLMs", "Claude Code / Anthropic SDK", "Vercel AI SDK", "Autonomous Agents (Tool Calling)", "RAG", "CLI Automation Tools", "Model Context Protocol (MCP)", "Local & open-source AI (Ollama)"],
       "science": ["Bioinformatics", "Audio processing", "Python"],
       "other": ["Cybersecurity (fundamentals)", "Networking"]
     }

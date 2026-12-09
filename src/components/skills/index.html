@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="An interactive 3D calendar of simulated AI token usage at a 50-person digital agency.">
+  <meta name="theme-color" content="#0f0f11">
+  <title>Shakuro Token Usage</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./script.js"></script>
+</head>
+<body>
+  <main class="activity" aria-labelledby="activity-title">
+    <header class="page-header">
+      <div>
+        <h1 id="activity-title">Shakuro Token Usage</h1>
+        <p class="chart-period" id="chart-period"></p>
+      </div>
+      <div class="view-switch" role="group" aria-label="Activity view">
+        <button type="button" data-view="daily" aria-pressed="true" aria-controls="activity-chart">Daily</button>
+        <button type="button" data-view="weekly" aria-pressed="false" aria-controls="activity-chart">Weekly</button>
+        <button type="button" data-view="cumulative" aria-pressed="false" aria-controls="activity-chart">Cumulative</button>
+      </div>
+    </header>
+
+    <div class="chart" id="activity-chart" role="group" aria-label="Daily token usage" aria-describedby="chart-period chart-instructions" tabindex="0">
+      <p id="chart-instructions" class="sr-only">Use the arrow keys to explore days or weeks, plus and minus to zoom, and Escape to dismiss details.</p>
+      <div class="scene" aria-hidden="true">
+        <div class="chart-axis">
+          <div class="month-labels"></div>
+        </div>
+      </div>
+      <p class="chart-notice" role="status">Loading 3D…</p>
+      <div class="tooltip" aria-hidden="true" data-open="false">
+        <div class="tooltip-meta" hidden>
+          <span class="tooltip-date"></span>
+          <span class="tooltip-automation"></span>
+        </div>
+        <strong class="tooltip-value"></strong>
+      </div>
+      <p class="chart-details sr-only" role="status"></p>
+    </div>
+
+    <footer class="chart-footer" data-ready="false">
+      <div class="camera-modes" role="group" aria-label="Camera view">
+        <button type="button" data-camera="top" aria-pressed="true" aria-controls="activity-chart">Top view</button>
+        <button type="button" data-camera="3d" aria-pressed="false" aria-controls="activity-chart">3D view</button>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

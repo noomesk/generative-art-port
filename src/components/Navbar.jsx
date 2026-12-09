@@ -16,7 +16,7 @@ const Navbar = () => {
   const close = () => setOpen(false);
 
   return (
-    <nav className="sticky top-0 z-50 w-full border-b border-temporal-border bg-temporal-bg/85 backdrop-blur-md">
+    <nav className="sticky top-0 z-50 w-full border-b border-temporal-border bg-temporal-bg">
       <div className="container mx-auto px-6 h-16 flex items-center justify-between sm:border-x border-temporal-border">
         <a href="#hero" className="nav-logo font-mono text-xl font-bold tracking-tighter cursor-pointer">
           AP

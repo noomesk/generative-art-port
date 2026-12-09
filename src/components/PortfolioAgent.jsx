@@ -180,7 +180,7 @@ const PortfolioAgent = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6 }}
-          className="border border-temporal-border bg-black/60 shadow-[0_0_60px_rgba(51,255,153,0.06)] overflow-hidden"
+          className="border border-temporal-border bg-black/60 overflow-hidden"
         >
           <div className="flex items-center justify-between px-6 py-3 border-b border-temporal-border">
             <div className="flex items-center gap-2 text-temporal-muted">

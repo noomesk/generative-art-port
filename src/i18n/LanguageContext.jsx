@@ -7,12 +7,12 @@ const translations = { en, es };
 const LanguageContext = createContext();
 
 export const LanguageProvider = ({ children }) => {
+  // Default: English. Spanish only when the user picks it with the ES/EN switch,
+  // which is remembered in localStorage.
   const [language, setLanguage] = useState(() => {
     if (typeof window !== 'undefined') {
       const saved = localStorage.getItem('lang');
       if (saved && translations[saved]) return saved;
-      const browser = navigator.language?.slice(0, 2);
-      if (browser === 'es') return 'es';
     }
     return 'en';
   });

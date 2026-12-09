@@ -3,7 +3,6 @@ import { useTranslation } from '../i18n/LanguageContext';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { projects } from '../data/projects';
-import { useTilt } from '../utils/useTilt';
 import ProjectModal from './ProjectModal';
 import { linkProps } from '../utils/linkProps';
 
@@ -15,16 +14,10 @@ const ALT_TEXTURE_TITLES = new Set([
   'Interactive Fashion Gallery',
 ]);
 
-// Wrapper con tilt 3D que sigue el cursor (efecto ENDModa)
+// Contenedor plano de tarjeta: sin tilt 3D (prohibido por la guia de taste-skill).
 const TiltCard = ({ children, className = '' }) => {
-  const { ref, onMouseMove, onMouseLeave } = useTilt(8);
   return (
-    <div
-      ref={ref}
-      onMouseMove={onMouseMove}
-      onMouseLeave={onMouseLeave}
-      className={`tilt-card relative h-full flex flex-col ${className}`}
-    >
+    <div className={`tilt-card relative h-full flex flex-col ${className}`}>
       {children}
     </div>
   );

@@ -28,7 +28,7 @@ const ProjectModal = ({ project, onClose }) => {
           animate={{ opacity: 1, y:  0, scale: 1 }}
           exit={{ opacity: 0, y: 20, scale: 0.98 }}
           transition={{ duration: 0.3 }}
-          className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto border border-temporal-border bg-temporal-bg shadow-[0_0_80px_rgba(51,255,153,0.08)]"
+          className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto border border-temporal-border bg-temporal-bg"
         >
           <div className="flex items-start justify-between border-b border-temporal-border p-6 md:p-8">
             <div>

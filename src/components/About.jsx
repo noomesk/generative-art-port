@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import HollowMetaballs from './HollowMetaballs';
+import SkillsChart from './skills/SkillsChart';
 import { useTranslation } from '../i18n/LanguageContext';
 
 // Resalta solo la palabra clave ("lógica" / "logic") con el tono vino tinto
@@ -20,14 +21,6 @@ const renderHeading = (text) => {
 
 const About = () => {
   const { t } = useTranslation();
-
-  const groups = [
-    { key: 'visual', label: t('about.groups.visual') },
-    { key: 'dev', label: t('about.groups.dev') },
-    { key: 'ai', label: t('about.groups.ai') },
-    { key: 'science', label: t('about.groups.science') },
-    { key: 'other', label: t('about.groups.other') }
-  ];
 
   return (
     <section id="about" className="py-32 border-b border-temporal-border bg-temporal-bg relative overflow-hidden">
@@ -60,29 +53,8 @@ const About = () => {
               {t('about.focus') && <p>{t('about.focus')}</p>}
             </div>
             
-            <div className="mt-16 pt-16 border-t border-temporal-border">
-              <h4 className="font-mono text-temporal-text mb-6">{t('about.coreStack')}</h4>
-              <div className="space-y-6">
-                {groups.map(group => {
-                  const tags = t(`about.tags.${group.key}`);
-                  const tagList = Array.isArray(tags) ? tags : [];
-
-                  return (
-                    <div key={group.key}>
-                      <p className="text-xs font-mono text-temporal-accent uppercase tracking-widest mb-3">
-                        {group.label}
-                      </p>
-                      <div className="flex flex-wrap gap-2 text-sm text-temporal-muted">
-                        {tagList.map(tech => (
-                          <span key={tech} className="px-3 py-1 border border-temporal-border bg-temporal-bg hover:text-temporal-accent hover:border-temporal-accent transition-colors cursor-default">
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
+            <div className="mt-16 pt-12 border-t border-temporal-border">
+              <SkillsChart />
             </div>
           </motion.div>
           

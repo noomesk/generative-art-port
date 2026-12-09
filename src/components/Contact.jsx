@@ -168,7 +168,7 @@ export function ContactSection() {
           transition={{ type: "spring", stiffness: 400, damping: 25 }}
           className="relative z-10"
         >
-          <Card className="transition-all duration-300 group-hover:shadow-[0_0_50px_rgba(51,255,153,0.15)] group-hover:border-temporal-accent/50">
+          <Card className="transition-all duration-300 group-hover:border-temporal-accent/50">
             <CardHeader>
               <CardTitle className="uppercase tracking-tighter">{t('contact.queryTitle')}</CardTitle>
               <CardDescription>

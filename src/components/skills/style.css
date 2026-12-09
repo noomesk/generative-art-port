@@ -1,0 +1,229 @@
+.skills-chart-container {
+  color-scheme: dark;
+  --paper: #09090b;
+  --text: #e9e6df;
+  --muted: #8c877e;
+  --accent: #cfd6dd;
+  --accent-hover: #ffffff;
+  --line: #1f1f1d;
+  --level-0: #1a1a1d;
+  --level-1: #2d2f34;
+  --level-2: #4c515a;
+  --level-3: #757d8a;
+  --level-4: #aab2be;
+  --level-5: #e1e5eb;
+
+  position: relative;
+  width: 100%;
+  height: 480px;
+  min-height: 440px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  font-family: inherit;
+  isolation: isolate;
+  user-select: none;
+}
+
+.skills-chart-container .page-header {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  right: 20px;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.skills-chart-container .chart-title {
+  font-family: var(--font-mono, monospace);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text);
+  margin: 0;
+}
+
+.skills-chart-container .chart-subtitle {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  color: var(--muted);
+  margin: 2px 0 0 0;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.skills-chart-container .view-switch {
+  display: flex;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.skills-chart-container .view-switch button {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  background: rgba(15, 15, 17, 0.85);
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease;
+}
+
+.skills-chart-container .view-switch button[aria-pressed="true"],
+.skills-chart-container .view-switch button:hover {
+  color: var(--text);
+  border-color: var(--accent);
+  background: rgba(30, 30, 35, 0.9);
+}
+
+.skills-chart-container .chart-viewport {
+  position: absolute;
+  inset: 0;
+  outline: none;
+}
+
+.skills-chart-container .chart-viewport canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+.skills-chart-container .chart-viewport canvas[data-dragging] {
+  cursor: grabbing;
+}
+
+.skills-chart-container .axis-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.skills-chart-container .axis-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0.8;
+  transition: opacity 200ms ease;
+}
+
+.skills-chart-container .tooltip {
+  position: absolute;
+  z-index: 20;
+  top: 0;
+  left: 0;
+  display: grid;
+  gap: 3px;
+  padding: 8px 12px;
+  border: 1px solid rgba(214, 204, 158, 0.45);
+  background: rgba(10, 10, 12, 0.95);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(214, 204, 158, 0.12);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 120ms ease, visibility 120ms;
+  font-family: var(--font-mono, monospace);
+  max-width: 240px;
+}
+
+.skills-chart-container .tooltip[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+}
+
+.skills-chart-container .tooltip-cat {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.skills-chart-container .tooltip-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #d6cc9e;
+  letter-spacing: -0.01em;
+}
+
+.skills-chart-container .tooltip-level {
+  font-size: 11px;
+  color: #d6cc9e;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.skills-chart-container .tooltip-stars {
+  letter-spacing: 2px;
+}
+
+.skills-chart-container .chart-footer {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  background: rgba(15, 15, 18, 0.88);
+  border: 1px solid var(--line);
+  pointer-events: auto;
+}
+
+.skills-chart-container .chart-footer button {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 140ms ease, background-color 140ms ease;
+}
+
+.skills-chart-container .chart-footer button[aria-pressed="true"] {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.skills-chart-container .chart-notice {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .skills-chart-container {
+    height: 400px;
+    min-height: 380px;
+  }
+  .skills-chart-container .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+}
